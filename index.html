@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Library Catalogue</title>
+</head>
+<body>
+  <h2>Library Catalogue</h2>
+  <ul id="bookList"></ul>
+
+  <script>
+    fetch('book.xml')
+      .then(response => response.text())
+      .then(xmlText => {
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(xmlText, 'application/xml');
+
+        const books = xmlDoc.querySelectorAll('book');
+        const list = document.getElementById('bookList');
+
+        books.forEach(book => {
+          const id = book.getAttribute('id');
+          const title = book.querySelector('title').textContent;
+          const author = book.querySelector('author').textContent;
+          const price = book.querySelector('price').textContent;
+          const currency = book.querySelector('price').getAttribute('currency');
+
+          const li = document.createElement('li');
+          li.textContent = `${title} by ${author} — ${currency} ${price} (${id})`;
+          list.appendChild(li);
+        });
+      })
+      .catch(error => console.error('Error loading XML:', error));
+  </script>
+</body>
+</html>

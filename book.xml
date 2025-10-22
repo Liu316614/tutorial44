@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<library>
+<book id="b001">
+  <title>The old man and the sea</title>
+  <author>Hemingway</author>
+  <price currency="CNY">12</price>
+</book>
+<book id="b002">
+  <title>Harry Potter</title>
+  <author>J. K. Rowing</author>
+  <price currency="CNY">15</price>
+</book>
+<book id="b003">
+  <title>The Three Musketeers</title>
+  <author>Alexandre Dumas</author>
+  <price currency="CNY">20</price>
+</book>
+</library>
